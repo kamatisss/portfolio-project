@@ -98,32 +98,32 @@ export default function AdminApp() {
 
   if (auth.status === 'unconfigured') {
     return (
-      <div className="admin-center">
+      <main className="admin-center">
         <h1>The editor isn&rsquo;t connected yet</h1>
         <p>
           Add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> to <code>client/.env</code> (or your host&rsquo;s
           environment variables), then restart the site.
         </p>
-      </div>
+      </main>
     );
   }
   if (auth.status === 'checking') {
     return (
-      <div className="admin-center" aria-busy="true">
+      <main className="admin-center" aria-busy="true">
         <p>Checking your sign-in…</p>
-      </div>
+      </main>
     );
   }
   if (auth.status === 'signed-out') return <Login />;
   if (!auth.isAdmin) {
     return (
-      <div className="admin-center">
+      <main className="admin-center">
         <h1>This account can&rsquo;t edit the portfolio</h1>
         <p>You&rsquo;re signed in as {auth.session.user.email}, which doesn&rsquo;t have editor access.</p>
         <button type="button" className="button" onClick={() => supabase.auth.signOut()}>
           Sign out
         </button>
-      </div>
+      </main>
     );
   }
 

@@ -25,9 +25,7 @@ main:focus {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
-  backdrop-filter: saturate(140%) blur(10px);
-  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  background: var(--paper);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -411,31 +409,24 @@ main:focus {
   text-underline-offset: 0.25em;
 }
 
-/* The one orchestrated moment: name rises in, then the highlighter sweeps. */
+/* The one orchestrated moment: the name is there instantly (fast LCP), the details
+   settle in, then the highlighter sweeps across the featured result. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero__line {
-    animation: rise 700ms var(--ease-out) both;
-  }
-
-  .hero__line--2 {
-    animation-delay: 90ms;
-  }
-
   .hero__headline,
   .hero__value,
   .hero__facts,
   .hero__actions,
   .hero__links {
-    animation: fade 600ms var(--ease-out) 260ms both;
+    animation: fade 500ms var(--ease-out) 120ms both;
   }
 
   .hero__proof {
-    animation: rise 800ms var(--ease-out) 380ms both;
+    animation: rise 700ms var(--ease-out) 220ms both;
   }
 
   .highlight--sweep {
     background-size: 0% 0.62em;
-    animation: sweep 700ms var(--ease-in-out) 1050ms forwards;
+    animation: sweep 650ms var(--ease-in-out) 850ms forwards;
   }
 
   :root[data-theme='dark'] .highlight--sweep {

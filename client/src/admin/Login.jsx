@@ -27,7 +27,7 @@ export default function Login() {
   };
 
   return (
-    <div className="admin-center">
+    <main className="admin-center">
       <form className="login" onSubmit={submit}>
         <h1>Sign in to edit your portfolio</h1>
         {status.state === 'sent' ? (
@@ -66,6 +66,6 @@ export default function Login() {
           </>
         )}
       </form>
-    </div>
+    </main>
   );
 }

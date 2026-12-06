@@ -9,7 +9,7 @@
   --ink: #14231c;
   --ink-2: #45534b;
   --rule: #c9d2c6;
-  --rule-strong: #9aa79c;
+  --rule-strong: #7a877d;
   --green: #1d5a43;
   --highlight: #f2da45;
   --on-highlight: #14231c;
@@ -55,7 +55,7 @@
   --ink: #e4ebe2;
   --ink-2: #a8b5ab;
   --rule: #2a3a31;
-  --rule-strong: #4a5d51;
+  --rule-strong: #687c70;
   --green: #7fc9a5;
   --highlight: #e3cb3a;
   --on-highlight: #0f1813;
@@ -129,8 +129,9 @@ h4 {
   text-wrap: balance;
 }
 
-p,
-li {
+.hero__value,
+.case__summary,
+.contact__lede {
   text-wrap: pretty;
 }
 

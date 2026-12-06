@@ -3,14 +3,23 @@ import { fetchPublicContent, snapshotContent } from '../lib/content';
 
 const ContentContext = createContext(null);
 
+// One shared request, started as soon as this module loads (in parallel with React's
+// first render) instead of after mount. Falls back to the bundled snapshot.
+let contentPromise;
+function loadContent() {
+  contentPromise ??= fetchPublicContent()
+    .then((data) => ({ data, source: 'live' }))
+    .catch(() => ({ data: snapshotContent, source: 'snapshot' }));
+  return contentPromise;
+}
+if (typeof window !== 'undefined' && !window.location.pathname.startsWith('/admin')) loadContent();
+
 export function ContentProvider({ children }) {
   const [state, setState] = useState({ status: 'loading', data: null, source: null });
 
   useEffect(() => {
     let alive = true;
-    fetchPublicContent()
-      .then((data) => alive && setState({ status: 'ready', data, source: 'live' }))
-      .catch(() => alive && setState({ status: 'ready', data: snapshotContent, source: 'snapshot' }));
+    loadContent().then(({ data, source }) => alive && setState({ status: 'ready', data, source }));
     return () => {
       alive = false;
     };
