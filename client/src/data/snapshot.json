@@ -1,0 +1,396 @@
+{
+  "profile": {
+    "id": 1,
+    "full_name": "Harry Golde Amante",
+    "headline": "Junior Full-Stack Developer & Data Analyst",
+    "value_statement": "I build web apps from the database up, then turn the data they collect into reports people can act on.",
+    "bio": "BSIT graduate who led my capstone team and built its Django REST API, React front end and PostgreSQL schema. I like the whole path a piece of data takes: how it is stored, how an API serves it, and how a screen or a report makes it useful.",
+    "degree": "BS Information Technology",
+    "school": null,
+    "graduation_year": null,
+    "location": "Philippines",
+    "open_to_remote": true,
+    "email": "harryamante5@gmail.com",
+    "phone": null,
+    "github_url": "https://github.com/kamatisss",
+    "linkedin_url": "https://linkedin.com/in/harryamante",
+    "resume_url": null,
+    "photo_url": null,
+    "photo_alt": null,
+    "sections": {
+      "skills": true,
+      "contact": true,
+      "articles": false,
+      "projects": true,
+      "experience": true,
+      "testimonials": false,
+      "certifications": false
+    },
+    "seo_title": "Harry Golde Amante, Junior Full-Stack Developer & Data Analyst",
+    "seo_description": "BSIT graduate in the Philippines, open to remote. I build full-stack web apps with React, Django, Node.js and PostgreSQL, and analyze the data they produce.",
+    "og_image_url": null,
+    "updated_at": "2026-12-06T10:12:21.802Z"
+  },
+  "projects": [
+    {
+      "id": "1",
+      "slug": "capstone-web-application",
+      "title": "Capstone web application",
+      "summary": "An operations and reporting system built as our BSIT capstone, with a Django REST API, a React front end and PostgreSQL.",
+      "problem": "Day-to-day records were kept by hand, so summaries took a long time to put together and were hard to check.",
+      "role": "Team lead and full-stack developer. I split the work across the team, built the REST API and designed the database.",
+      "stack": [
+        "Django REST Framework",
+        "React",
+        "PostgreSQL",
+        "Python"
+      ],
+      "outcome": "Completed and defended as our capstone in December 2025.",
+      "body": "The back end is a Django REST Framework API with authentication and role-based access. The React front end shows the key figures as dashboards, and reports can be exported.\n\nI designed the PostgreSQL schema around the reports the users needed, which kept the reporting queries simple.",
+      "cover_url": null,
+      "cover_alt": null,
+      "live_url": null,
+      "repo_url": "https://github.com/kamatisss/bsit-capstone-system",
+      "completed_on": "2025-12-15",
+      "is_featured": true,
+      "sort_order": 0,
+      "visible": true,
+      "created_at": "2026-12-06T10:12:21.802Z",
+      "updated_at": "2026-12-06T10:12:21.802Z",
+      "images": []
+    },
+    {
+      "id": "2",
+      "slug": "portfolio-with-private-editor",
+      "title": "This portfolio, with a private content editor",
+      "summary": "A React site whose content lives in Supabase, plus a login-protected editor so I can update every section without touching code.",
+      "problem": "Updating a hardcoded portfolio meant editing code and redeploying for every small change.",
+      "role": "Solo: design, front end, database and security.",
+      "stack": [
+        "React",
+        "Vite",
+        "Supabase",
+        "PostgreSQL"
+      ],
+      "outcome": "Every section is editable from a private admin panel, and row level security keeps visitors read-only.",
+      "body": "Visitors read published content straight from Supabase with a public key, so the site has no server to wake up. Row level security policies decide what each visitor can see: hidden items stay private, and only my account can write.\n\nThe contact form goes through a database function that validates input, catches bots with a honeypot field and limits how often one address can send.",
+      "cover_url": null,
+      "cover_alt": null,
+      "live_url": null,
+      "repo_url": "https://github.com/kamatisss/portfolio-project",
+      "completed_on": null,
+      "is_featured": true,
+      "sort_order": 1,
+      "visible": true,
+      "created_at": "2026-12-06T10:12:21.802Z",
+      "updated_at": "2026-12-06T10:12:21.802Z",
+      "images": []
+    },
+    {
+      "id": "3",
+      "slug": "sql-data-analysis-dashboard",
+      "title": "SQL data analysis dashboard",
+      "summary": "A dashboard that summarizes structured datasets with SQL and Python and charts the trends in React.",
+      "problem": "Raw records are hard to read; people needed monthly trends and category breakdowns at a glance.",
+      "role": "Solo: queries, data processing and charts.",
+      "stack": [
+        "PostgreSQL",
+        "SQL",
+        "Python",
+        "React"
+      ],
+      "outcome": "Monthly trend and category reports generated from SQL aggregations and window functions.",
+      "body": "The analysis runs in PostgreSQL with GROUP BY aggregations, window functions and joins across tables. Python summarizes the results, and React components chart them so trends can be compared month to month.",
+      "cover_url": null,
+      "cover_alt": null,
+      "live_url": null,
+      "repo_url": "https://github.com/kamatisss/sql-data-analytics-dashboard",
+      "completed_on": "2025-10-30",
+      "is_featured": true,
+      "sort_order": 2,
+      "visible": true,
+      "created_at": "2026-12-06T10:12:21.802Z",
+      "updated_at": "2026-12-06T10:12:21.802Z",
+      "images": []
+    }
+  ],
+  "skillCategories": [
+    {
+      "id": "1",
+      "name": "Frontend",
+      "sort_order": 0,
+      "visible": true,
+      "created_at": "2026-12-06T10:12:21.802Z",
+      "updated_at": "2026-12-06T10:12:21.802Z",
+      "skills": [
+        {
+          "id": "1",
+          "category_id": "1",
+          "name": "React",
+          "project_id": "2",
+          "sort_order": 0,
+          "visible": true,
+          "created_at": "2026-12-06T10:12:21.802Z",
+          "updated_at": "2026-12-06T10:12:21.802Z"
+        },
+        {
+          "id": "2",
+          "category_id": "1",
+          "name": "JavaScript (ES6+)",
+          "project_id": null,
+          "sort_order": 1,
+          "visible": true,
+          "created_at": "2026-12-06T10:12:21.802Z",
+          "updated_at": "2026-12-06T10:12:21.802Z"
+        },
+        {
+          "id": "3",
+          "category_id": "1",
+          "name": "HTML & CSS",
+          "project_id": null,
+          "sort_order": 2,
+          "visible": true,
+          "created_at": "2026-12-06T10:12:21.802Z",
+          "updated_at": "2026-12-06T10:12:21.802Z"
+        },
+        {
+          "id": "4",
+          "category_id": "1",
+          "name": "Vite",
+          "project_id": "2",
+          "sort_order": 3,
+          "visible": true,
+          "created_at": "2026-12-06T10:12:21.802Z",
+          "updated_at": "2026-12-06T10:12:21.802Z"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Backend",
+      "sort_order": 1,
+      "visible": true,
+      "created_at": "2026-12-06T10:12:21.802Z",
+      "updated_at": "2026-12-06T10:12:21.802Z",
+      "skills": [
+        {
+          "id": "5",
+          "category_id": "2",
+          "name": "Django REST Framework",
+          "project_id": "1",
+          "sort_order": 0,
+          "visible": true,
+          "created_at": "2026-12-06T10:12:21.802Z",
+          "updated_at": "2026-12-06T10:12:21.802Z"
+        },
+        {
+          "id": "6",
+          "category_id": "2",
+          "name": "Python",
+          "project_id": "1",
+          "sort_order": 1,
+          "visible": true,
+          "created_at": "2026-12-06T10:12:21.802Z",
+          "updated_at": "2026-12-06T10:12:21.802Z"
+        },
+        {
+          "id": "7",
+          "category_id": "2",
+          "name": "Node.js",
+          "project_id": null,
+          "sort_order": 2,
+          "visible": true,
+          "created_at": "2026-12-06T10:12:21.802Z",
+          "updated_at": "2026-12-06T10:12:21.802Z"
+        },
+        {
+          "id": "8",
+          "category_id": "2",
+          "name": "Express",
+          "project_id": null,
+          "sort_order": 3,
+          "visible": true,
+          "created_at": "2026-12-06T10:12:21.802Z",
+          "updated_at": "2026-12-06T10:12:21.802Z"
+        },
+        {
+          "id": "9",
+          "category_id": "2",
+          "name": "REST APIs",
+          "project_id": "1",
+          "sort_order": 4,
+          "visible": true,
+          "created_at": "2026-12-06T10:12:21.802Z",
+          "updated_at": "2026-12-06T10:12:21.802Z"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Database",
+      "sort_order": 2,
+      "visible": true,
+      "created_at": "2026-12-06T10:12:21.802Z",
+      "updated_at": "2026-12-06T10:12:21.802Z",
+      "skills": [
+        {
+          "id": "10",
+          "category_id": "3",
+          "name": "PostgreSQL",
+          "project_id": "1",
+          "sort_order": 0,
+          "visible": true,
+          "created_at": "2026-12-06T10:12:21.802Z",
+          "updated_at": "2026-12-06T10:12:21.802Z"
+        },
+        {
+          "id": "11",
+          "category_id": "3",
+          "name": "SQL",
+          "project_id": "3",
+          "sort_order": 1,
+          "visible": true,
+          "created_at": "2026-12-06T10:12:21.802Z",
+          "updated_at": "2026-12-06T10:12:21.802Z"
+        },
+        {
+          "id": "12",
+          "category_id": "3",
+          "name": "Supabase",
+          "project_id": "2",
+          "sort_order": 2,
+          "visible": true,
+          "created_at": "2026-12-06T10:12:21.802Z",
+          "updated_at": "2026-12-06T10:12:21.802Z"
+        },
+        {
+          "id": "13",
+          "category_id": "3",
+          "name": "Database design",
+          "project_id": "1",
+          "sort_order": 3,
+          "visible": true,
+          "created_at": "2026-12-06T10:12:21.802Z",
+          "updated_at": "2026-12-06T10:12:21.802Z"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Data and analytics",
+      "sort_order": 3,
+      "visible": true,
+      "created_at": "2026-12-06T10:12:21.802Z",
+      "updated_at": "2026-12-06T10:12:21.802Z",
+      "skills": [
+        {
+          "id": "14",
+          "category_id": "4",
+          "name": "Data analysis",
+          "project_id": "3",
+          "sort_order": 0,
+          "visible": true,
+          "created_at": "2026-12-06T10:12:21.802Z",
+          "updated_at": "2026-12-06T10:12:21.802Z"
+        },
+        {
+          "id": "15",
+          "category_id": "4",
+          "name": "Data visualization",
+          "project_id": "3",
+          "sort_order": 1,
+          "visible": true,
+          "created_at": "2026-12-06T10:12:21.802Z",
+          "updated_at": "2026-12-06T10:12:21.802Z"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Tools",
+      "sort_order": 4,
+      "visible": true,
+      "created_at": "2026-12-06T10:12:21.802Z",
+      "updated_at": "2026-12-06T10:12:21.802Z",
+      "skills": [
+        {
+          "id": "16",
+          "category_id": "5",
+          "name": "Git and GitHub",
+          "project_id": null,
+          "sort_order": 0,
+          "visible": true,
+          "created_at": "2026-12-06T10:12:21.802Z",
+          "updated_at": "2026-12-06T10:12:21.802Z"
+        },
+        {
+          "id": "17",
+          "category_id": "5",
+          "name": "VS Code",
+          "project_id": null,
+          "sort_order": 1,
+          "visible": true,
+          "created_at": "2026-12-06T10:12:21.802Z",
+          "updated_at": "2026-12-06T10:12:21.802Z"
+        }
+      ]
+    }
+  ],
+  "experiences": [
+    {
+      "id": "1",
+      "title": "Capstone Project — Team Lead & Full-Stack Developer",
+      "organization": "BSIT capstone",
+      "organization_url": null,
+      "employment_type": "Academic project",
+      "location": null,
+      "start_date": "2025-08-01",
+      "end_date": "2025-12-15",
+      "is_current": false,
+      "bullets": [
+        "Led the team: split the work, ran check-ins and reviewed changes through GitHub.",
+        "Built the REST API in Django REST Framework, including authentication and role-based access.",
+        "Designed the PostgreSQL schema and the queries behind the reports.",
+        "Built the React dashboards that show the key figures."
+      ],
+      "stack": [
+        "Django REST Framework",
+        "React",
+        "PostgreSQL",
+        "Git"
+      ],
+      "sort_order": 0,
+      "visible": true,
+      "created_at": "2026-12-06T10:12:21.802Z",
+      "updated_at": "2026-12-06T10:12:21.802Z"
+    },
+    {
+      "id": "2",
+      "title": "IT / Web Development Intern",
+      "organization": "Tech Solutions & IT Services",
+      "organization_url": null,
+      "employment_type": "Internship",
+      "location": null,
+      "start_date": "2025-01-15",
+      "end_date": "2025-05-30",
+      "is_current": false,
+      "bullets": [
+        "Fixed layout and responsiveness bugs in React interfaces on desktop and mobile.",
+        "Wrote and reviewed SQL queries for routine business reports."
+      ],
+      "stack": [
+        "React",
+        "JavaScript",
+        "CSS",
+        "PostgreSQL"
+      ],
+      "sort_order": 1,
+      "visible": true,
+      "created_at": "2026-12-06T10:12:21.802Z",
+      "updated_at": "2026-12-06T10:12:21.802Z"
+    }
+  ],
+  "certifications": [],
+  "testimonials": [],
+  "articles": []
+}
