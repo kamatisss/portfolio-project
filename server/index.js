@@ -35,8 +35,7 @@ app.use(
       const normalizedOrigin = origin.replace(/\/+$/, '');
       if (
         allowedOrigins.includes(normalizedOrigin) ||
-        allowedOrigins.includes('*') ||
-        process.env.NODE_ENV !== 'production'
+        allowedOrigins.includes('*')
       ) {
         return callback(null, true);
       }
@@ -58,9 +57,10 @@ const handleSuccess = (res, data, statusCode = 200, extra = {}) => {
 
 const handleError = (res, err, defaultMsg = 'Internal Server Error', statusCode = 500) => {
   console.error(`[API Error]:`, err);
+  // Never leak database/internal error details to the client
   res.status(statusCode).json({
     success: false,
-    error: err.message || defaultMsg,
+    error: defaultMsg,
   });
 };
 
@@ -116,6 +116,11 @@ const createCrudRoutes = (tableName, primaryKey, defaultOrderBy = '') => {
     }
   });
 
+  return router;
+};
+
+// eslint-disable-next-line no-unused-vars
+const _disabledWriteRoutes = (router, tableName, primaryKey) => {
   // POST / CREATE
   router.post('/', async (req, res) => {
     try {
@@ -187,28 +192,47 @@ app.use('/api/experience-responsibilities', createCrudRoutes('experience_respons
 app.use('/api/certifications', createCrudRoutes('certifications', 'certification_id', 'issue_date DESC'));
 app.use('/api/testimonials', createCrudRoutes('testimonials', 'testimonial_id', 'rating DESC'));
 app.use('/api/blog-posts', createCrudRoutes('blog_posts', 'post_id', 'published_at DESC'));
-app.use('/api/contact-messages', createCrudRoutes('contact_messages', 'message_id', 'received_at DESC'));
 
 // Custom endpoint for contact form submission (capturing IP & timestamp)
+const contactHits = new Map(); // ip -> [timestamps]
+const CONTACT_WINDOW_MS = 10 * 60 * 1000;
+const CONTACT_MAX_PER_WINDOW = 3;
+
 app.post('/api/contact', async (req, res) => {
   try {
-    const { sender_name, sender_email, subject, message_body } = req.body;
-    if (!sender_name || !sender_email || !message_body) {
-      return res.status(400).json({
-        success: false,
-        error: 'Name, email, and message body are required fields.',
-      });
+    const { sender_name, sender_email, subject, message_body, website } = req.body || {};
+    const clientIp = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown').split(',')[0].trim();
+
+    // Honeypot: bots fill hidden "website" field. Pretend success, store nothing.
+    if (website) {
+      return handleSuccess(res, null, 201, { message: 'Message sent successfully!' });
     }
-    const clientIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress || '127.0.0.1';
+
+    const now = Date.now();
+    const hits = (contactHits.get(clientIp) || []).filter((t) => now - t < CONTACT_WINDOW_MS);
+    if (hits.length >= CONTACT_MAX_PER_WINDOW) {
+      return res.status(429).json({ success: false, error: 'Too many messages. Please try again later.' });
+    }
+
+    const str = (v) => (typeof v === 'string' ? v.trim() : '');
+    const name = str(sender_name), email = str(sender_email), body = str(message_body), subj = str(subject);
+    if (!name || !email || !body) {
+      return res.status(400).json({ success: false, error: 'Name, email, and message are required.' });
+    }
+    if (name.length > 120 || email.length > 254 || subj.length > 200 || body.length > 5000 || !/^[^s@]+@[^s@]+.[^s@]+$/.test(email)) {
+      return res.status(400).json({ success: false, error: 'Please check your name, email, and message.' });
+    }
+    hits.push(now);
+    contactHits.set(clientIp, hits);
 
     const result = await query(
       `INSERT INTO contact_messages (sender_name, sender_email, subject, message_body, ip_address, is_read, received_at)
        VALUES ($1, $2, $3, $4, $5, false, NOW())
        RETURNING *`,
-      [sender_name, sender_email, subject || 'Portfolio Contact Inquiry', message_body, clientIp]
+      [name, email, subj || 'Portfolio Contact Inquiry', body, clientIp]
     );
 
-    handleSuccess(res, result.rows[0], 201, { message: 'Message sent successfully!' });
+    handleSuccess(res, { message_id: result.rows[0].message_id }, 201, { message: 'Message sent successfully!' });
   } catch (err) {
     handleError(res, err, 'Failed to submit contact message', 500);
   }
@@ -274,18 +298,7 @@ app.get('/api/portfolio/summary', async (req, res) => {
   }
 });
 
-// Seed API endpoint (POST)
-app.post('/api/seed', async (req, res) => {
-  try {
-    const force = req.query.force === 'true' || req.body.force === true;
-    const seeded = await seedDatabase(force);
-    handleSuccess(res, { seeded }, 200, {
-      message: seeded ? 'Database successfully seeded!' : 'Database already contains data.',
-    });
-  } catch (err) {
-    handleError(res, err, 'Failed to seed database');
-  }
-});
+// Seeding is CLI-only (npm run seed); no public endpoint.
 
 // Serve static frontend assets if client/dist exists (single-service Render deployment)
 const clientDistPath = path.resolve(__dirname, '../client/dist');

@@ -34,3 +34,8 @@ client/dist/
 # Logs
 logs
 *.log
+
+# Local screenshots
+*.png
+!client/public/**/*.png
+!client/src/**/*.png

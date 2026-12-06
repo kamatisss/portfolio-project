@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Terminal, Menu, X, Database, RefreshCw, Send } from 'lucide-react';
+import { Terminal, Menu, X, Database, Send } from 'lucide-react';
 
-const Navbar = ({ onSeed, seeding, dbStatus, user }) => {
+const Navbar = ({ dbStatus, user }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('overview');
@@ -156,20 +156,6 @@ const Navbar = ({ onSeed, seeding, dbStatus, user }) => {
               {dbStatus ? 'PG Active' : 'PG Offline'}
             </span>
           </div>
-
-          {/* Reseed DB Button */}
-          <button
-            onClick={onSeed}
-            disabled={seeding}
-            title="Reseed database data from PostgreSQL"
-            className="btn btn-secondary"
-            style={{ padding: '8px 14px', fontSize: '0.8rem', gap: '6px' }}
-          >
-            <RefreshCw size={13} className={seeding ? 'spin-icon' : ''} />
-            <span style={{ display: 'none', '@media (minWidth: 768px)': { display: 'inline' } }}>
-              {seeding ? 'Seeding...' : 'Seed Data'}
-            </span>
-          </button>
 
           {/* Contact / Get in Touch CTA */}
           <button

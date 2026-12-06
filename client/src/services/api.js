@@ -71,7 +71,6 @@ export const api = {
 
   // System & Health
   getHealth: () => apiClient.get('/health'),
-  seedDatabase: (force = false) => apiClient.post(`/seed?force=${force}`),
 };
 
 export default api;
