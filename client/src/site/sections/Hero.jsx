@@ -93,7 +93,7 @@ export default function Hero({ profile, featured }) {
 
       {featured && (
         <aside className="hero__proof" aria-label="Featured project">
-          <Link to={`/projects/${featured.slug}`} className="proof-card">
+          <Link viewTransition to={`/projects/${featured.slug}`} className="proof-card">
             <ProjectCover project={featured} eager sizes="(min-width: 900px) 40vw, 100vw" />
             <div className="proof-card__body">
               <p className="proof-card__meta">

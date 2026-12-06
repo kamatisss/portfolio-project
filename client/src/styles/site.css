@@ -1190,3 +1190,34 @@ main:focus {
     display: none;
   }
 }
+
+/* Page transitions (View Transitions API, via React Router). A quick crossfade
+   with a small lift on the incoming page; off for reduced motion. */
+::view-transition-old(root) {
+  animation: 160ms var(--ease-out) both vt-out;
+}
+
+::view-transition-new(root) {
+  animation: 260ms var(--ease-out) 60ms both vt-in;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

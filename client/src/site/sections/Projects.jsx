@@ -33,12 +33,12 @@ function ProjectLinks({ project }) {
 function FeatureProject({ project }) {
   return (
     <article className="feature-project">
-      <Link to={`/projects/${project.slug}`} className="feature-project__media" tabIndex={-1} aria-hidden="true">
+      <Link viewTransition to={`/projects/${project.slug}`} className="feature-project__media" tabIndex={-1} aria-hidden="true">
         <ProjectCover project={project} sizes="(min-width: 900px) 58vw, 100vw" />
       </Link>
       <div className="feature-project__body">
         <h3 className="project-title">
-          <Link to={`/projects/${project.slug}`}>{project.title}</Link>
+          <Link viewTransition to={`/projects/${project.slug}`}>{project.title}</Link>
         </h3>
         {project.summary && <p className="feature-project__summary">{project.summary}</p>}
         <dl className="facts">
@@ -78,11 +78,11 @@ function FeatureProject({ project }) {
 function CompactProject({ project }) {
   return (
     <article className="compact-project">
-      <Link to={`/projects/${project.slug}`} className="compact-project__media" tabIndex={-1} aria-hidden="true">
+      <Link viewTransition to={`/projects/${project.slug}`} className="compact-project__media" tabIndex={-1} aria-hidden="true">
         <ProjectCover project={project} sizes="(min-width: 900px) 40vw, 100vw" />
       </Link>
       <h3 className="project-title">
-        <Link to={`/projects/${project.slug}`}>{project.title}</Link>
+        <Link viewTransition to={`/projects/${project.slug}`}>{project.title}</Link>
       </h3>
       {project.summary && <p>{project.summary}</p>}
       {project.outcome && (

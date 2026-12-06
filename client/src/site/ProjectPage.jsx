@@ -33,7 +33,7 @@ export default function ProjectPage() {
 
   return (
     <article className="wrap case">
-      <Link to="/#projects" className="back-link">
+      <Link viewTransition to="/#projects" className="back-link">
         <ArrowLeft size={18} aria-hidden="true" /> All projects
       </Link>
       <header className="case__head">

@@ -27,7 +27,7 @@ export default function Skills({ categories, projects }) {
                   return (
                     <li key={s.id}>
                       {project ? (
-                        <Link to={`/projects/${project.slug}`} title={`Used in: ${project.title}`}>
+                        <Link viewTransition to={`/projects/${project.slug}`} title={`Used in: ${project.title}`}>
                           {s.name}
                         </Link>
                       ) : (
