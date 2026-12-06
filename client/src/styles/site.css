@@ -1082,6 +1082,7 @@ main:focus {
 
 .prose {
   display: grid;
+  align-content: start;
   gap: var(--space-4);
   max-width: 38em;
 }

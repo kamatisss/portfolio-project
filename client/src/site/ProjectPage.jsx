@@ -54,9 +54,11 @@ export default function ProjectPage() {
         </div>
       </header>
 
-      <div className="case__cover">
-        <ProjectCover project={project} eager sizes="100vw" />
-      </div>
+      {project.cover_url && (
+        <div className="case__cover">
+          <ProjectCover project={project} eager sizes="100vw" />
+        </div>
+      )}
 
       <div className="case__grid">
         <dl className="facts facts--stacked">
