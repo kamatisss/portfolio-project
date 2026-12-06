@@ -9,6 +9,7 @@ require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 
 const { query } = require('./db');
 const { seedDatabase } = require('./seedData');
+const { ensureSchema } = require('./db');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -79,7 +80,7 @@ app.get('/api/health', async (req, res) => {
     handleSuccess(res, {
       status: 'UP',
       timestamp: dbTest.rows[0].current_time,
-      database: 'Aiven PostgreSQL Connected',
+      database: 'Supabase PostgreSQL Connected',
     });
   } catch (err) {
     handleError(res, err, 'Health check failed: database unreachable', 500);
@@ -307,6 +308,7 @@ const server = app.listen(PORT, '0.0.0.0', async () => {
   console.log(`📡 Allowed Origins: ${allowedOrigins.join(', ')}`);
   console.log(`====================================================`);
   try {
+    await ensureSchema();
     await seedDatabase(false);
   } catch (err) {
     console.error('Initial auto-seed check encountered error:', err.message);

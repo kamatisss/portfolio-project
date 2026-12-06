@@ -74,7 +74,7 @@ const Footer = ({ user, dbStatus }) => {
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', color: dbStatus ? '#6ee7b7' : '#f87171' }}>
                 <Database size={15} />
-                <span style={{ fontWeight: 600 }}>{dbStatus ? 'Aiven Cloud PG Connected' : 'DB Disconnected'}</span>
+                <span style={{ fontWeight: 600 }}>{dbStatus ? 'Supabase PG Connected' : 'DB Disconnected'}</span>
               </div>
               <div>12 PostgreSQL Tables actively queried via Express.js REST API.</div>
             </div>

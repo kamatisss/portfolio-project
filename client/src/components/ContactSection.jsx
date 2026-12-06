@@ -77,7 +77,7 @@ const ContactSection = ({ user }) => {
               Direct Contact Details
             </h3>
             <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '32px' }}>
-              Submitting this form writes directly into the <code style={{ color: '#a5b4fc' }}>contact_messages</code> PostgreSQL table on Aiven Cloud.
+              Submitting this form writes directly into the <code style={{ color: '#a5b4fc' }}>contact_messages</code> PostgreSQL table on Supabase.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>

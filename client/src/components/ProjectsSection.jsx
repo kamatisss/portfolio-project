@@ -84,8 +84,8 @@ CREATE INDEX idx_capstone_cat ON capstone_records(category);`
     project_id: 2,
     title: 'Full-Stack Online Portfolio',
     slug: 'full-stack-online-portfolio',
-    summary: 'Developer portfolio powered by a Node.js/Express REST API, React + Vite frontend, and Aiven Cloud PostgreSQL database.',
-    full_description: 'Built to demonstrate full-stack mastery across modern web technologies. Features a 12-table relational database on Aiven Cloud PostgreSQL, RESTful CRUD endpoints in Express, interactive skill filters, contact form persistence with IP auditing, and a responsive component architecture with Vite and React.',
+    summary: 'Developer portfolio powered by a Node.js/Express REST API, React + Vite frontend, and Supabase PostgreSQL database.',
+    full_description: 'Built to demonstrate full-stack mastery across modern web technologies. Features a 12-table relational database on Supabase PostgreSQL, RESTful CRUD endpoints in Express, interactive skill filters, contact form persistence with IP auditing, and a responsive component architecture with Vite and React.',
     featured_image_url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
     is_featured: true,
     details: {

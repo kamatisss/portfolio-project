@@ -1,13 +1,13 @@
-# Full-Stack Portfolio (React + Vite + Node.js/Express + Aiven PostgreSQL)
+# Full-Stack Portfolio (React + Vite + Node.js/Express + Supabase PostgreSQL)
 
-Production-ready full-stack developer portfolio configured for deployment to **Render** and backed by **Aiven Cloud PostgreSQL**.
+Production-ready full-stack developer portfolio configured for deployment to **Render** and backed by **Supabase PostgreSQL**.
 
 ---
 
 ## 🛠️ Tech Stack
 - **Frontend**: React 19, Vite, Lucide React, Axios
 - **Backend**: Node.js, Express 5, `pg` (node-postgres with SSL support), `cors`, `dotenv`
-- **Database**: Aiven Cloud Managed PostgreSQL with SSL
+- **Database**: Supabase PostgreSQL with SSL (schema in `server/schema.sql`, created automatically on startup)
 - **Deployment Platform**: Render
 
 ---
@@ -34,12 +34,8 @@ In this configuration, Express serves both the REST API and the compiled Vite Re
    |---|---|---|
    | `NODE_ENV` | `production` | Enables production mode |
    | `PORT` | `10000` *(Render sets this automatically)* | Port Express listens on |
-   | `PGHOST` | `pg-xxxx.aivencloud.com` | Aiven DB Host |
-   | `PGPORT` | `20695` | Aiven DB Port |
-   | `PGUSER` | `avnadmin` | Aiven DB Username |
-   | `PGPASSWORD` | `your_aiven_password` | Aiven DB Password |
-   | `PGDATABASE` | `defaultdb` | Aiven Database Name |
-   | `PGSSL` | `require` | Enforces SSL for Aiven DB |
+   | `DATABASE_URL` | `postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres` | Supabase **Session pooler** connection string |
+   | `PGSSL` | `require` | Enforces SSL |
 
 ---
 
@@ -56,11 +52,7 @@ In this configuration, Express serves both the REST API and the compiled Vite Re
   |---|---|
   | `NODE_ENV` | `production` |
   | `CLIENT_URL` | `https://your-frontend-site.onrender.com` |
-  | `PGHOST` | `pg-xxxx.aivencloud.com` |
-  | `PGPORT` | `20695` |
-  | `PGUSER` | `avnadmin` |
-  | `PGPASSWORD` | `your_aiven_password` |
-  | `PGDATABASE` | `defaultdb` |
+  | `DATABASE_URL` | Supabase Session pooler connection string |
   | `PGSSL` | `require` |
 
 #### 2. Frontend Static Site (`client/`):
@@ -78,16 +70,16 @@ In this configuration, Express serves both the REST API and the compiled Vite Re
 ## 💻 Local Development
 
 ```bash
-# 1. Install all dependencies and build
-npm run build
+# 1. Install dependencies
+npm install && npm run install:all
 
-# 2. Start backend server (runs on port 5000)
-npm run server
+# 2. Copy server/.env.example to server/.env and set DATABASE_URL
+#    (Supabase Dashboard -> Connect -> Session pooler)
 
-# 3. In another terminal, start Vite frontend (runs on port 5173/3000)
-npm run dev:client
+# 3. Start backend (port 5000) and Vite frontend (port 3000) together
+npm run dev
 ```
 
 ## 🩺 Health Check Endpoints
 - `GET /health` - Lightweight 200 OK liveness probe for Render
-- `GET /api/health` - Live database connection check against Aiven PostgreSQL
+- `GET /api/health` - Live database connection check against Supabase PostgreSQL

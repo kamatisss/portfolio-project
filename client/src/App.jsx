@@ -122,7 +122,7 @@ function App() {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.1rem', color: 'var(--text-secondary)' }}>
           <Loader2 size={22} className="spin-icon" />
-          <span>Connecting to Node.js & Aiven PostgreSQL...</span>
+          <span>Connecting to Node.js & Supabase PostgreSQL...</span>
         </div>
       </div>
     );

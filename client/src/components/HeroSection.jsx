@@ -170,7 +170,7 @@ const HeroSection = ({ user }) => {
                   name: <span style={{ color: '#34d399' }}>"{profile.full_name}"</span>,<br />
                   role: <span style={{ color: '#38bdf8' }}>"Junior Full-Stack Dev & Data Analyst"</span>,<br />
                   stack: [<span style={{ color: '#fbbf24' }}>"Django"</span>, <span style={{ color: '#fbbf24' }}>"React"</span>, <span style={{ color: '#fbbf24' }}>"Node.js"</span>, <span style={{ color: '#fbbf24' }}>"PostgreSQL"</span>],<br />
-                  database: <span style={{ color: '#a78bfa' }}>"Aiven Cloud PostgreSQL"</span>,<br />
+                  database: <span style={{ color: '#a78bfa' }}>"Supabase PostgreSQL"</span>,<br />
                   status: <span style={{ color: '#34d399' }}>"READY_TO_CONTRIBUTE"</span>
                 </div>
                 <div style={{ color: '#818cf8' }}>&#125;;</div>
